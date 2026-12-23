@@ -17,7 +17,7 @@ Nella nuova app › **♻️ Importa backup** e scegli quel file (va bene anche 
 - L'app si apre dal **link privato**, che è sul Mac in `data/link-privato.txt`. Senza link chiede di incollarlo.
 - La chiave del link cifra i dati: su GitHub (repository `scadenze`, ramo `dati`) c'è solo testo cifrato.
 - **Una volta sola:** nell'app › ☁️ › «Crea l'autorizzazione su GitHub» › Only select repositories › `scadenze`
-  (Contents: Read and write) › Generate token › incolla il codice `github_pat_…`. Gli altri dispositivi aperti con il link
+  (Contents: Read and write) › Expiration: **No expiration** › Generate token › incolla il codice `github_pat_…`. Gli altri dispositivi aperti con il link
   privato la ritrovano da soli.
 - Si sincronizza all'apertura, ogni 2 minuti e dopo ogni modifica.
 

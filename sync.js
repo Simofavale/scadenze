@@ -63,10 +63,10 @@ const hm=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,"0")+"
 function chip(){const e=document.getElementById("bkc");if(!e||!H)return;
 e.className="bkchip sy-"+st.s;e.title=st.err||"Sincronizzazione Mac ↔ iPhone";
 e.innerHTML=`<i class="dot"></i>${st.s==="run"?"Sincronizzo…":st.s==="err"?"Non sincronizzato":st.s==="none"?"Collega GitHub":st.ts?"Sincronizzato "+hm(st.ts):"Sincronizzazione"}`}
-const ghUrl=()=>"https://github.com/settings/personal-access-tokens/new?"+new URLSearchParams({name:"Scadenze Bra 008",description:"Sincronizzazione cifrata della web app Scadenze",target_name:"Simofavale",expires_in:"366",contents:"write"});
-function modal(){const E=s=>esc(s),t=ls.get(TK);
-if(!t){window.modal(`<h3>☁️ Collega GitHub</h3><p>Serve <b>una volta sola</b>: dopo, tutti i tuoi dispositivi aperti con il link privato si sincronizzano da soli.</p>
-<p>1. Tocca il pulsante: si apre GitHub con il modulo già compilato.<br>2. In «Repository access» scegli <b>Only select repositories → scadenze</b> e controlla che «Contents» sia <b>Read and write</b>; poi <b>Generate token</b>.<br>3. Copia il codice che inizia con <code>github_pat_</code> e incollalo qui.</p>
+const ghUrl=()=>"https://github.com/settings/personal-access-tokens/new?"+new URLSearchParams({name:"Scadenze Bra 008",description:"Sincronizzazione cifrata della web app Scadenze",target_name:"Simofavale",expires_in:"none",contents:"write"});
+function modal(nuova){const E=s=>esc(s),t=ls.get(TK);
+if(!t||nuova===true){window.modal(`<h3>☁️ ${t?"Sostituisci l'autorizzazione":"Collega GitHub"}</h3><p>Serve <b>una volta sola</b>: dopo, tutti i tuoi dispositivi aperti con il link privato si sincronizzano da soli.</p>
+<p>1. Tocca il pulsante: si apre GitHub con il modulo già compilato.<br>2. In «Repository access» scegli <b>Only select repositories → scadenze</b> e controlla che «Contents» sia <b>Read and write</b>; in «Expiration» lascia <b>No expiration</b>, così non scade mai; poi <b>Generate token</b>.<br>3. Copia il codice che inizia con <code>github_pat_</code> e incollalo qui.</p>
 <a class="b c-gry" href="${ghUrl()}" target="_blank" rel="noopener">Crea l'autorizzazione su GitHub ↗</a>
 <label>Codice di autorizzazione<input id="sytok" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…"></label>
 <button class="b c-grn" data-act="sy" data-k="tok">✅ Salva e sincronizza</button>
@@ -76,8 +76,10 @@ window.modal(`<h3>☁️ Sincronizzazione</h3><p>I dati viaggiano cifrati con la
 <button class="b c-ind" data-act="sy" data-k="now">🔄 Sincronizza adesso</button>
 <hr><p><b>Aggiungere l'iPhone o un altro Mac:</b> apri lì il link privato (Safari › Condividi › «Aggiungi alla schermata Home»). Non mandarlo su chat: chi ha il link vede i dati.</p>
 <button class="b c-gry" data-act="sy" data-k="link">📋 Copia link privato</button>
+<button class="b c-gry" data-act="sy" data-k="new">🔑 Sostituisci l'autorizzazione GitHub</button>
 <button class="b c-gry" data-act="tool" data-t="bk">💾 Scarica anche un backup sul dispositivo</button><button class="b c-gry" data-act="close">Chiudi</button>`)}
 async function azione(k){
+if(k==="new")return modal(true);
 if(k==="now"){window.chiudi();await adesso();return H.toast(st.s==="err"?"⚠️ "+st.err:st.s==="none"?"Collega prima GitHub":"☁️ Sincronizzato")}
 if(k==="link"){const t=privateLink();try{await navigator.clipboard.writeText(t);H.toast("Link privato copiato")}catch(e){prompt("Copia il link privato:",t)}return}
 if(k==="tok"){const t=document.getElementById("sytok").value.trim();if(!/^(github_pat_|ghp_)\w{20,}$/.test(t))return alert("Il codice deve iniziare con github_pat_");
