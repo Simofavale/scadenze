@@ -1,5 +1,5 @@
 /* ===== CORE ===== */
-const IBAN="IT26F0503446040000000034750",INTEST="GENERALI ITALIA S.p.A AG. 008 Bra";
+const IBAN="IT26F0503446040000000034750",INTEST="GENERALI ITALIA S.p.A";
 const COLORI={"Doppio Quietanzamento":"#CCFFFF","In Vigore":"#C6EFCE","Scadenza a Breve":"#FFF2CC","In Tolleranza":"#FFE699","Fuori Copertura":"#FFC7CE"};
 const NEED=["Cliente","Codice Cliente","Email","Cellulare","Data scadenza","Importo","Modalita' Pagamento Polizza","Iniziative Riforma","Numero Polizza","Stato Polizza","Prodotto","Targa","Presenza disdetta"];
 const ESCL=["rid","sdd","banca","conto corrente"];
